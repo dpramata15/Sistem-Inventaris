@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Barang - Sistem Cek Barang</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <div class="wrapper">
+        <div id="overlay" class="overlay"></div>
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <h4>Sistem Peminjaman Barang</h4>
+        </div>
+        <ul class="list-unstyled components">
+            <li class="active"><a href="index.html">📦 Stok Barang</a></li>
+            <li><a href="pinjam.html">📝 Peminjaman</a></li>
+            <li><a href="histori.html">📜 Histori</a></li>
+        </ul>
+    </nav>
+
+    <div id="main-content">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4 px-3">
+            <div class="container">
+                <button type="button" id="sidebarCollapse" class="btn btn-dark">
+                    <span id="btnIcon">☰</span>
+                </button>
+            </div>
+        </nav>
+
+            <div class="container">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        <span>Kelola Stok Barang</span>
+                    </div>
+                    <div class="card-body">
+                        <form id="addInventoryForm" class="row g-2 mb-3 pb-3 border-bottom">
+                            <div class="col-7">
+                                <input type="text" id="newBarang" class="form-control" placeholder="Nama barang baru..." list="listBarangStok" required>
+                                
+                                <datalist id="listBarangStok">
+                                    </datalist>
+                            </div>
+                            <div class="col-3">
+                                <input type="number" id="newStok" class="form-control" placeholder="Stok" min="1" required>
+                            </div>
+                            <div class="col-2">
+                                <button type="submit" class="btn btn-success w-100">+</button>
+                            </div>
+                        </form>
+                
+                    <ul id="inventoryList" class="list-group list-group-flush">
+                    </ul>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
