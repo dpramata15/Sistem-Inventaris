@@ -33,8 +33,16 @@ class DashboardController extends Controller
         $stockHabis = Item::where('stock', '<=', 0)->count();
 
         $stockKritis = Item::where('stock', '>', 0)
-            ->where('stock', '<', 10)
-            ->count();
+            ->where(function($query) {
+                $query->whereHas('category', function($q) {
+                    $q->where('name', 'LIKE', '%toner%');
+                })->where('stock', '<', 2) // Khusus Toner < 2
+                ->orWhere(function($q) {
+                    $q->whereDoesntHave('category', function($c) {
+                        $c->where('name', 'LIKE', '%toner%');
+                    })->where('stock', '<', 10); // Selain Toner < 10
+                });
+            })->count();
 
         /*
         |==================================================

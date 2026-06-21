@@ -43,19 +43,6 @@
         <div class="card-body">
             <form method="GET" class="row g-3 align-items-end">
 
-                {{-- BULAN --}}
-                <div class="col-md-2">
-                    <label class="form-label fw-semibold">Bulan</label>
-                    <select name="month" class="form-select">
-                        @foreach(range(1,12) as $m)
-                            <option value="{{ $m }}"
-                                {{ request('month', now()->month) == $m ? 'selected' : '' }}>
-                                {{ \Carbon\Carbon::create()->month($m)->translatedFormat('F') }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
                 {{-- TAHUN --}}
                 <div class="col-md-2">
                     <label class="form-label fw-semibold">Tahun</label>
@@ -68,6 +55,34 @@
                         @endforeach
                     </select>
                 </div>
+                
+                {{-- BULAN --}}
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold">Bulan</label>
+                    <select name="month" class="form-select">
+                        <option value="">Semua Bulan</option>
+                        @foreach(range(1,12) as $m)
+                            <option value="{{ $m }}"
+                                {{ request('month') == $m ? 'selected' : '' }}>
+                                {{ \Carbon\Carbon::create()->month($m)->translatedFormat('F') }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+               {{-- KATEGORI --}}
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Kategori</label>
+                    <select name="category_id" class="form-select">
+                        <option value="">Semua Kategori</option>
+                        @foreach($categories as $cat)
+                            <option value="{{ $cat->id }}"
+                                {{ request('category_id') == $cat->id ? 'selected' : '' }}>
+                                {{ $cat->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div> 
 
                 {{-- JENIS --}}
                 <div class="col-md-3">
@@ -81,19 +96,7 @@
                     </select>
                 </div>
 
-                {{-- KATEGORI --}}
-                <div class="col-md-3">
-                    <label class="form-label fw-semibold">Kategori</label>
-                    <select name="category_id" class="form-select">
-                        <option value="">Semua Kategori</option>
-                        @foreach($categories as $cat)
-                            <option value="{{ $cat->id }}"
-                                {{ request('category_id') == $cat->id ? 'selected' : '' }}>
-                                {{ $cat->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
+                
 
                 {{-- BUTTON --}}
                 <div class="col-12 text-end">

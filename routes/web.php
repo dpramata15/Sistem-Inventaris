@@ -9,9 +9,9 @@ use App\Http\Controllers\{
     ItemTransactionController,
     HistoryController,
     ReportController,
-    ProfileController,
-    ExpenseController,
-    ExpenseCategoryController
+    ProfileController
+    // ExpenseController,
+    // ExpenseCategoryController
 };
 
 /*
@@ -93,7 +93,7 @@ Route::middleware('auth')->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | ITEMS GLOBAL (FIXED & CLEAN)
+    | ITEMS GLOBAL
     |--------------------------------------------------------------------------
     */
     Route::prefix('items')->group(function () {
@@ -107,7 +107,22 @@ Route::middleware('auth')->group(function () {
         Route::post('/', [ItemController::class, 'store'])
             ->name('items.store');
 
-        // HISTORY (detail item utama)
+        /*
+        |--------------------------------------------------------------------------
+        | IMPORT GLOBAL ITEMS
+        |--------------------------------------------------------------------------
+        */
+        Route::post('/import', [ItemController::class, 'importGlobal'])
+            ->name('items.import');
+
+        Route::get('/import/template', [ItemController::class, 'downloadTemplateGlobal'])
+            ->name('items.import.template');
+
+        /*
+        |--------------------------------------------------------------------------
+        | HISTORY & CRUD
+        |--------------------------------------------------------------------------
+        */
         Route::get('/{item}/history', [ItemController::class, 'history'])
             ->name('items.history');
 
@@ -133,6 +148,9 @@ Route::middleware('auth')->group(function () {
 
         Route::post('/in', [ItemTransactionController::class, 'storeIn'])
             ->name('transactions.in.store');
+
+        Route::get('/in', [ItemTransactionController::class, 'createIn'])
+            ->name('transactions.in.form');
 
         Route::get('/out', [ItemTransactionController::class, 'createOut'])
             ->name('transactions.out.form');
@@ -174,11 +192,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/stock/export', [ReportController::class, 'exportStock'])
             ->name('reports.stock.export');
 
-        Route::get('/expenses', [ReportController::class, 'expenses'])
-            ->name('reports.expenses');
+        // Route::get('/expenses', [ReportController::class, 'expenses'])
+            // ->name('reports.expenses');
 
-        Route::get('/expenses/export', [ReportController::class, 'exportExpenses'])
-            ->name('reports.expenses.export');
+        // Route::get('/expenses/export', [ReportController::class, 'exportExpenses'])
+            // ->name('reports.expenses.export');
     });
 
     /*
@@ -186,54 +204,54 @@ Route::middleware('auth')->group(function () {
     | EXPENSE CATEGORIES
     |--------------------------------------------------------------------------
     */
-    Route::prefix('expense-categories')->group(function () {
+    // Route::prefix('expense-categories')->group(function () {
 
-        Route::get('/', [ExpenseCategoryController::class, 'index'])
-            ->name('expense.categories.index');
+        // Route::get('/', [ExpenseCategoryController::class, 'index'])
+            // ->name('expense.categories.index');
 
-        Route::get('/create', [ExpenseCategoryController::class, 'create'])
-            ->name('expense.categories.create');
+        // Route::get('/create', [ExpenseCategoryController::class, 'create'])
+            // ->name('expense.categories.create');
 
-        Route::post('/', [ExpenseCategoryController::class, 'store'])
-            ->name('expense.categories.store');
+        // Route::post('/', [ExpenseCategoryController::class, 'store'])
+            // ->name('expense.categories.store');
 
-        Route::delete('/{expenseCategory}', [ExpenseCategoryController::class, 'destroy'])
-            ->name('expense.categories.destroy');
+        // Route::delete('/{expenseCategory}', [ExpenseCategoryController::class, 'destroy'])
+            //->name('expense.categories.destroy');
 
-        Route::get('/{expenseCategory}/import', [ExpenseCategoryController::class, 'showImportForm'])
-            ->name('expense.categories.import.form');
+        // Route::get('/{expenseCategory}/import', [ExpenseCategoryController::class, 'showImportForm'])
+            // ->name('expense.categories.import.form');
 
-        Route::post('/{expenseCategory}/import', [ExpenseCategoryController::class, 'import'])
-            ->name('expense.categories.import.process');
+        // Route::post('/{expenseCategory}/import', [ExpenseCategoryController::class, 'import'])
+            // ->name('expense.categories.import.process');
 
-        Route::get('/{expenseCategory}/import/template', [ExpenseCategoryController::class, 'downloadTemplate'])
-            ->name('expense.categories.import.template');
-    });
+        // Route::get('/{expenseCategory}/import/template', [ExpenseCategoryController::class, 'downloadTemplate'])
+            // ->name('expense.categories.import.template');
+    // });
 
     /*
     |--------------------------------------------------------------------------
     | EXPENSES
     |--------------------------------------------------------------------------
     */
-    Route::prefix('expenses')->group(function () {
+    // Route::prefix('expenses')->group(function () {
 
-        Route::get('/', [ExpenseController::class, 'index'])
-            ->name('expenses.index');
+        // Route::get('/', [ExpenseController::class, 'index'])
+            // ->name('expenses.index');
 
-        Route::get('/create', [ExpenseController::class, 'create'])
-            ->name('expenses.create');
+        // Route::get('/create', [ExpenseController::class, 'create'])
+            // ->name('expenses.create');
 
-        Route::post('/', [ExpenseController::class, 'store'])
-            ->name('expenses.store');
+        // Route::post('/', [ExpenseController::class, 'store'])
+            // ->name('expenses.store');
 
-        Route::get('/{expense}/edit', [ExpenseController::class, 'edit'])
-            ->name('expenses.edit');
+        // Route::get('/{expense}/edit', [ExpenseController::class, 'edit'])
+            // ->name('expenses.edit');
 
-        Route::put('/{expense}', [ExpenseController::class, 'update'])
-            ->name('expenses.update');
+        // Route::put('/{expense}', [ExpenseController::class, 'update'])
+            // ->name('expenses.update');
 
-        Route::delete('/{expense}', [ExpenseController::class, 'destroy'])
-            ->name('expenses.destroy');
-    });
+        // Route::delete('/{expense}', [ExpenseController::class, 'destroy'])
+            // ->name('expenses.destroy');
+    // });
 
 });

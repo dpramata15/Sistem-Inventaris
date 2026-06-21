@@ -105,7 +105,15 @@
         <div class="col-md-3">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <span class="text-muted">Total Barang</span>
+                    <span class="text-muted">Total Barang Saat Ini</span>
+                    <h4 class="fw-bold mb-0 text-primary">{{ number_format($totalStock) }}</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <span class="text-muted">Total Jenis Barang</span>
                     <h4 class="fw-bold mb-0">{{ number_format($totalItems) }}</h4>
                 </div>
             </div>
@@ -113,7 +121,7 @@
         <div class="col-md-3">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <span class="text-muted">Total Stok Masuk</span>
+                    <span class="text-muted">Total Barang Masuk</span>
                     <h4 class="fw-bold text-success mb-0">{{ number_format($totalIn) }}</h4>
                 </div>
             </div>
@@ -121,19 +129,12 @@
         <div class="col-md-3">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <span class="text-muted">Total Stok Keluar</span>
+                    <span class="text-muted">Total Barang Keluar</span>
                     <h4 class="fw-bold text-danger mb-0">{{ number_format($totalOut) }}</h4>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body">
-                    <span class="text-muted">Kategori Barang</span>
-                    <h4 class="fw-bold mb-0">{{ number_format($totalCategories) }}</h4>
-                </div>
-            </div>
-        </div>
+        
     </div>
 
     {{-- ================= WARNING ================= --}}

@@ -52,6 +52,22 @@
                         </select>
                     </div>
 
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Kategori</label>
+                        <select name="category_id"
+                                id="category_id"
+                                class="form-select"
+                                required>
+                            <option value=""></option>
+                            @foreach($categories as $cat)
+                            <option value="{{ $cat->id }}"
+                                {{ request('category_id') == $cat->id ? 'selected' : '' }}>
+                                {{ $cat->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
                     <div class="col-md-2">
                         <label class="form-label fw-semibold">No PO</label>
                         <input type="text"
@@ -79,7 +95,7 @@
                                required>
                     </div>
 
-                    <div class="col-md-2">
+                    <div class="col-md-3">
                         <label class="form-label fw-semibold">Tanggal</label>
                         <input type="date"
                                name="tanggal"
@@ -114,6 +130,60 @@
         </div>
     </div>
 
+    {{-- SEARCH --}}
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+    
+        <form method="GET"
+                  action="{{ isset($category) 
+                                ? route('categories.items', $category->id) 
+                                : route('items.index') }}"
+                  class="row g-2">
+
+                <div class="col-md-4">
+                    <select name="search"
+                            id="search_item"
+                            class="form-select">
+                        <option value="">Ketik nama barang...</option>
+
+                        @php
+                            $searchItems = $allItems ?? $items;
+                        @endphp
+
+                        @foreach($searchItems as $itemOption)
+                            <option value="{{ $itemOption->name }}"
+                                {{ request('search') == $itemOption->name ? 'selected' : '' }}>
+                                {{ $itemOption->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                @unless(isset($category))
+                <div class="col-md-3">
+                    <select name="category_id" class="form-select">
+                        <option value="">Semua Kategori</option>
+                        @foreach($categories as $cat)
+                            <option value="{{ $cat->id }}"
+                                {{ request('category_id') == $cat->id ? 'selected' : '' }}>
+                                {{ $cat->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                @endunless
+
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-primary">
+                        Terapkan
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>  
+
+
     {{-- TABLE --}}
     <div class="card shadow-sm border-0">
         <div class="card-header bg-white">
@@ -128,6 +198,7 @@
                             <th width="60">No</th>
                             <th>Tanggal</th>
                             <th>Barang</th>
+                            <th>Kategori</th>
                             <th>No PO</th>
                             <th class="text-center">Qty</th>
                             <th class="text-end">Harga</th>
@@ -143,6 +214,7 @@
                                 </td>
                                 <td>{{ $trx->tanggal->format('d-m-Y') }}</td>
                                 <td>{{ $trx->item->name ?? '-' }}</td>
+                                <td>{{ $trx->item->category->name ?? '-' }}</td>
                                 <td>{{ $trx->no_po }}</td>
                                 <td class="text-center">{{ $trx->quantity }}</td>
                                 <td class="text-end">

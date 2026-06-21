@@ -8,10 +8,16 @@
 
         <div class="d-flex align-items-center gap-3">
 
+            {{-- BACK UNIVERSAL --}}
+            <a href="{{ url()->previous() !== url()->current() ? url()->previous() : route('dashboard') }}"
+               class="btn btn-outline-secondary btn-sm">
+                ← Kembali
+            </a>
+
             @isset($category)
                 <a href="{{ route('categories.index') }}"
                    class="btn btn-outline-secondary btn-sm">
-                    ← Kembali
+                    ← Kategori
                 </a>
             @endisset
 
@@ -30,20 +36,59 @@
 
         </div>
 
-        <div>
+        <div class="d-flex gap-2 align-items-center">
+
+            {{-- DOWNLOAD TEMPLATE --}}
+            @isset($category)
+                <a href="{{ route('categories.items.import.template', $category->id) }}"
+                   class="btn btn-outline-success btn-sm">
+                    Download Template
+                </a>
+            @else
+                <a href="{{ route('items.import.template') }}"
+                   class="btn btn-outline-success btn-sm">
+                    Download Template
+                </a>
+            @endisset
+
+
+            {{-- IMPORT --}}
+            <form action="{{ isset($category) 
+                                ? route('categories.items.import.process', $category->id) 
+                                : route('items.import') }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  class="d-flex gap-2 align-items-center">
+                @csrf
+                <input type="file"
+                       name="file"
+                       class="form-control form-control-sm"
+                       accept=".xlsx,.xls,.csv"
+                       required>
+                <button type="submit" class="btn btn-success btn-sm">
+                    Import
+                </button>
+            </form>
+
+            {{-- TAMBAH --}}
             <a href="{{ route('items.create') }}"
                class="btn btn-primary">
                 + Tambah Item
             </a>
+
         </div>
 
     </div>
 
-
     {{-- ================= FILTER & SEARCH ================= --}}
     <div class="card border-0 shadow-sm mb-3">
         <div class="card-body">
-            <form method="GET" action="{{ route('items.index') }}" class="row g-2">
+
+            <form method="GET"
+                  action="{{ isset($category) 
+                                ? route('categories.items', $category->id) 
+                                : route('items.index') }}"
+                  class="row g-2">
 
                 <div class="col-md-4">
                     <select name="search"
@@ -100,7 +145,6 @@
         </div>
     </div>
 
-
     {{-- ================= TABLE ================= --}}
     <div class="card border-0 shadow-sm">
 
@@ -117,7 +161,6 @@
 
                         <th class="text-center" width="120">Status</th>
                         <th class="text-center" width="90">Stok</th>
-                        <th class="text-end" width="140">Harga</th>
                         <th class="text-end" width="160">Aksi</th>
                     </tr>
                 </thead>
@@ -127,12 +170,15 @@
 
                     @php
                         $stock = $item->stock;
+                        $categoryName = strtolower($item->category->name ?? '');
+
+                        $threshold = (str_contains($categoryName, 'toner')) ? 2 : 10;
 
                         if ($stock <= 0) {
                             $status = 'HABIS';
                             $badge = 'danger';
                             $rowClass = 'table-danger';
-                        } elseif ($stock < 10) {
+                        } elseif ($stock < $threshold) {
                             $status = 'KRITIS';
                             $badge = 'warning';
                             $rowClass = 'table-warning';
@@ -167,63 +213,47 @@
                         </td>
 
                         <td class="text-end">
-                            @if($item->price > 0)
-                                Rp {{ number_format($item->price, 0, ',', '.') }}
-                            @else
-                                <span class="text-muted fst-italic">
-                                    Belum ditetapkan
-                                </span>
-                            @endif
+                            <div class="d-inline-flex gap-1">
+
+                                <a href="{{ route('items.history', $item->id) }}"
+                                   class="btn btn-sm btn-outline-info">
+                                    History
+                                </a>
+
+                                <a href="{{ route('items.edit', $item->id) }}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Edit
+                                </a>
+
+                                @if($stock == 0)
+                                    <form action="{{ route('items.destroy', $item->id) }}"
+                                          method="POST"
+                                          onsubmit="return confirm('Yakin hapus item ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            Hapus
+                                        </button>
+                                    </form>
+                                @else
+                                    <button class="btn btn-sm btn-outline-secondary" disabled>
+                                        Hapus
+                                    </button>
+                                @endif
+
+                            </div>
                         </td>
-
-                       {{-- ====== AKSI ====== --}}
-<td class="text-end">
-    <div class="d-inline-flex gap-1">
-
-        {{-- HISTORY --}}
-        <a href="{{ route('items.history', $item->id) }}"
-           class="btn btn-sm btn-outline-info">
-            History
-        </a>
-
-        {{-- EDIT --}}
-        <a href="{{ route('items.edit', $item->id) }}"
-           class="btn btn-sm btn-outline-primary">
-            Edit
-        </a>
-
-        {{-- DELETE --}}
-        @if($stock == 0)
-            <form action="{{ route('items.destroy', $item->id) }}"
-                  method="POST"
-                  onsubmit="return confirm('Yakin hapus item ini?')">
-                @csrf
-                @method('DELETE')
-
-                <button class="btn btn-sm btn-outline-danger">
-                    Hapus
-                </button>
-            </form>
-        @else
-            <button class="btn btn-sm btn-outline-secondary" disabled>
-                Hapus
-            </button>
-        @endif
-
-    </div>
-</td>
 
                     </tr>
 
                 @empty
                     <tr>
-                        <td colspan="7" class="text-center text-muted py-4">
+                        <td colspan="6" class="text-center text-muted py-4">
                             Tidak ada data
                         </td>
                     </tr>
                 @endforelse
                 </tbody>
-
             </table>
         </div>
 
@@ -236,14 +266,12 @@
 </div>
 @endsection
 
-
 @push('styles')
 <link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
 @endpush
 
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
-
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     new TomSelect('#search_item', {

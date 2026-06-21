@@ -111,7 +111,7 @@
                                accept=".xlsx,.xls,.csv"
                                required>
                         <small class="text-muted">
-                            Kolom: Item | Qty | Tanggal | Keterangan
+                            Kolom: Item | Kategori | Qty | Tanggal | Keterangan
                         </small>
                     </div>
 
@@ -155,6 +155,25 @@
                         @enderror
                     </div>
 
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Kategori</label>
+                        <select name="category_id"
+                                id="category_id"
+                                class="form-select @error('category_id') is-invalid @enderror"
+                                required>
+                            <option value=""></option>
+                            @foreach($categories as $cat)
+                            <option value="{{ $cat->id }}"
+                                {{ request('category_id') == $cat->id ? 'selected' : '' }}>
+                                {{ $cat->name }}
+                            </option>
+                        @endforeach
+                        @error('category_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </select>
+                </div>
+
                     <div class="col-md-2">
                         <label class="form-label fw-semibold">Jumlah</label>
                         <input type="number"
@@ -173,7 +192,7 @@
                                required>
                     </div>
 
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <label class="form-label fw-semibold">
                             Keterangan / Link Bukti
                         </label>
@@ -196,6 +215,59 @@
         </div>
     </div>
 
+    {{-- SEARCH --}}
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+    
+        <form method="GET"
+                  action="{{ isset($category) 
+                                ? route('categories.items', $category->id) 
+                                : route('items.index') }}"
+                  class="row g-2">
+
+                <div class="col-md-4">
+                    <select name="search"
+                            id="search_item"
+                            class="form-select">
+                        <option value="">Ketik nama barang...</option>
+
+                        @php
+                            $searchItems = $allItems ?? $items;
+                        @endphp
+
+                        @foreach($searchItems as $itemOption)
+                            <option value="{{ $itemOption->name }}"
+                                {{ request('search') == $itemOption->name ? 'selected' : '' }}>
+                                {{ $itemOption->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                @unless(isset($category))
+                <div class="col-md-3">
+                    <select name="category_id" class="form-select">
+                        <option value="">Semua Kategori</option>
+                        @foreach($categories as $cat)
+                            <option value="{{ $cat->id }}"
+                                {{ request('category_id') == $cat->id ? 'selected' : '' }}>
+                                {{ $cat->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                @endunless
+
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-primary">
+                        Terapkan
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
     {{-- TABLE --}}
     <div class="card border-0 shadow-sm">
         <div class="card-body table-responsive">
@@ -208,6 +280,7 @@
                         <th width="60">No</th>
                         <th>Tanggal</th>
                         <th>Nama Barang</th>
+                        <th>Kategori</th>
                         <th class="text-center">Qty</th>
                         <th>Bukti / Keterangan</th>
                     </tr>
@@ -219,6 +292,7 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $trx->tanggal->format('d-m-Y') }}</td>
                         <td>{{ $trx->item->name ?? '-' }}</td>
+                        <td>{{ $trx->item->category->name ?? '-' }}</td>
                         <td class="text-center">
                             <span class="badge bg-danger">{{ $trx->quantity }}</span>
                         </td>

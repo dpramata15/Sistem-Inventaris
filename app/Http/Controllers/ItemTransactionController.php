@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Item;
 use App\Models\ItemTransaction;
+use App\Models\Category;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Carbon\Carbon;
@@ -17,6 +18,8 @@ class ItemTransactionController extends Controller
     // =========================
     public function createIn()
     {
+        $categories = Category::orderBy('name')->get();
+    
         $items = Item::orderBy('name')->get();
 
         $transactions = ItemTransaction::with('item')
@@ -25,7 +28,7 @@ class ItemTransactionController extends Controller
             ->paginate(100)
             ->withQueryString();
 
-        return view('transactions.in', compact('items', 'transactions'));
+        return view('transactions.in', compact('items', 'transactions', 'categories'));
     }
 
     public function storeIn(Request $request)
@@ -72,6 +75,8 @@ class ItemTransactionController extends Controller
     // =========================
     public function createOut()
     {
+        $categories = Category::orderBy('name')->get();
+        
         $items = Item::orderBy('name')->get();
 
         $transactions = ItemTransaction::with('item')
@@ -80,7 +85,7 @@ class ItemTransactionController extends Controller
             ->paginate(100)
             ->withQueryString();
 
-        return view('transactions.out', compact('items', 'transactions'));
+        return view('transactions.out', compact('items', 'transactions', 'categories'));
     }
 
     public function storeOut(Request $request)

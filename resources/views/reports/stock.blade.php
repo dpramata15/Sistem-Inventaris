@@ -68,7 +68,7 @@
     <div class="row g-3 mb-4">
 
         {{-- BARANG MASUK --}}
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
                     <div class="fw-semibold mb-1">Total Nilai Barang Masuk</div>
@@ -82,8 +82,23 @@
             </div>
         </div>
 
+        {{-- NILAI STOK --}}
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 border-start border-primary border-4">
+                <div class="card-body">
+                    <div class="fw-semibold mb-1 text-primary">Total Nilai Stok Saat Ini</div>
+                    <h5 class="fw-bold mb-1 text-primary">
+                        Rp {{ number_format($totalStockValue, 0, ',', '.') }}
+                    </h5>
+                    <div class="small text-muted border-top pt-1">
+                        Estimasi aset (Stok x Harga Terakhir)
+                    </div>
+                </div>
+            </div>
+        </div>
+
         {{-- STOK --}}
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
                     <div class="fw-semibold mb-1">Total Stok Saat Ini</div>

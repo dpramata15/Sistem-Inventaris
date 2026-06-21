@@ -24,12 +24,27 @@ class TransactionController extends Controller
     // =========================
     public function pembelian(Request $request)
     {
-        ['month' => $month, 'year' => $year] = $this->getMonthYear($request);
+        $year = (int) ($request->year ?? now()->year);
+        $month = $request->filled('month') ? (int) $request->month : null;
 
         $query = ItemTransaction::with('item.category')
             ->where('type', 'in')
-            ->whereMonth('tanggal', $month)
             ->whereYear('tanggal', $year);
+
+        if ($month) {
+            $query->whereMonth('tanggal', $month);
+        }    
+        
+        // PENCARIAN NAMA BARANG ATAU KATEGORI
+        if ($request->filled('search')) {
+            $keyword = $request->search;
+            $query->whereHas('item', function ($q) use ($keyword) {
+                $q->where('name', 'LIKE', "%{$keyword}%")
+                  ->orWhereHas('category', function ($catQ) use ($keyword) {
+                      $catQ->where('name', 'LIKE', "%{$keyword}%");
+                  });
+            });
+        }
 
         // FILTER KATEGORI
         if ($request->filled('category_id')) {

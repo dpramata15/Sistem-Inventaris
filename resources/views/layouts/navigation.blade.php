@@ -74,25 +74,6 @@
                 </a>
             </li>
 
-            {{-- BIAYA OPERASIONAL --}}
-            <div class="sidebar-title">Biaya Operasional</div>
-
-            <li class="nav-item">
-                <a href="{{ route('expense.categories.index') }}"
-                   class="nav-link {{ request()->routeIs('expense.categories.*') ? 'active' : '' }}">
-                    <span class="icon"><i class="fas fa-layer-group"></i></span>
-                    <span class="text">Kategori Biaya</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a href="{{ route('expenses.index') }}"
-                   class="nav-link {{ request()->routeIs('expenses.*') ? 'active' : '' }}">
-                    <span class="icon"><i class="fas fa-wallet"></i></span>
-                    <span class="text">Data Biaya Masuk</span>
-                </a>
-            </li>
-
             {{-- RIWAYAT --}}
             <div class="sidebar-title">Riwayat</div>
 
@@ -114,15 +95,6 @@
                     <span class="text">Laporan Stok</span>
                 </a>
             </li>
-
-            <li class="nav-item">
-                <a href="{{ route('reports.expenses') }}"
-                   class="nav-link {{ request()->routeIs('reports.expenses') ? 'active' : '' }}">
-                    <span class="icon"><i class="fas fa-chart-pie"></i></span>
-                    <span class="text">Laporan Biaya</span>
-                </a>
-            </li>
-
         </ul>
     </div>
 
